@@ -32,7 +32,7 @@ final class WithoutHealthPluginTest extends TestCase
     {
         $container = $this->loaded(static fn (string $interface): bool => false);
 
-        $classes = array_map(static fn ($definition): ?string => $definition->getClass(), $container->getDefinitions());
+        $classes = array_map(static fn (\Symfony\Component\DependencyInjection\Definition $definition): ?string => $definition->getClass(), $container->getDefinitions());
         self::assertSame([], array_values(array_filter($classes, static fn (?string $class): bool => null !== $class && str_contains($class, '\\Health\\'))));
     }
 

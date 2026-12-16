@@ -44,7 +44,7 @@ final class BacklogCheck implements HealthCheckInterface
     {
         $now = $this->clock->now();
         $dueSince = $this->deliveries->oldestPendingDueAt($now);
-        if (null === $dueSince) {
+        if (!$dueSince instanceof \DateTimeImmutable) {
             return $this->ok();
         }
 
